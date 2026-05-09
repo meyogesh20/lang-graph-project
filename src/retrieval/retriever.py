@@ -10,18 +10,18 @@ def retrieve(query):
     )
     
     retriever = vectorstore.as_retriever(
-        search_kwargs={"k": 6}
+        search_kwargs={"k": 5}
     )
 
     relevant_docs = retriever.invoke(query)
 
     # Temporarily print retrieved documents for debugging
-    print(f"Retrieved {len(relevant_docs)} documents for query: '{query}'") 
+    # print(f"Retrieved {len(relevant_docs)} documents for query: '{query}'") 
     
-    for doc in relevant_docs:
+    # for doc in relevant_docs:
 
-        print(f"Document content: {doc.page_content}...")  
-        print("="*50)  # Separator for readability
+    #     print(f"Document content: {doc.page_content}...")  
+    #     print("="*50)  # Separator for readability
 
     return relevant_docs
 
