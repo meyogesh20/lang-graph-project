@@ -5,8 +5,8 @@ from langchain_core.messages import BaseMessage
 class GraphState(TypedDict):
 
     documents: List[Document]
-    web_document: List[Document]
-    message: List[BaseMessage]
+    web_documents: List[Document]
+    messages: List[BaseMessage]
     question: str
     answer: str
     retrieval_score: float

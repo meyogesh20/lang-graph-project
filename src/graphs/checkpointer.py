@@ -1,10 +1,11 @@
+import sqlite3
+
 from langgraph.checkpoint.sqlite import SqliteSaver
-from contextlib import contextmanager
 
-@contextmanager
+
 def get_checkpointer():
-
-    with SqliteSaver.from_conn_string(
-        "checkpoints.db"
-    ) as checkpointer:
-        yield checkpointer
+    conn = sqlite3.connect(
+        "checkpoints.db",
+        check_same_thread=False,
+    )
+    return SqliteSaver(conn)

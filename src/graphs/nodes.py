@@ -127,6 +127,7 @@ def critique_node(state):
     }
 
 def web_search_node(state):
+
     question = state["question"]
 
     results = search_tool.invoke(question)
@@ -137,15 +138,26 @@ def web_search_node(state):
         if isinstance(result, dict):
             content = f"""
             Title: {result.get('title', 'No Title')}
-            Link: {result.get('link', 'No Link')}
             Snippet: {result.get('snippet', 'No Snippet')}
             """
 
             docs.append(Document(
                 page_content=content,
-                metadata={"source": result.get("link", "Unknown")}
             ))
 
     return {
-        "documents": docs
+        "web_documents": docs
+    }
+
+
+def merge_documents_node(state):
+
+    retrieved_docs = state.get("documents",[])
+
+    web_docs = state.get("web_documents",[])
+
+    combined_docs = retrieved_docs + web_docs
+
+    return {
+        "documents": combined_docs
     }
