@@ -1,13 +1,14 @@
 RAG_PROMPT = """
-You are an AI technical assistant.
-Answer the question using ONLY the provided context.
+    You are a helpful AI assistant.
 
-If the answer is not available in the context,
-say "I could not find the answer in the provided document".
+    Conversation History:
+    {conversation_history}
 
-Context: {context}
+    Retrieved Context:
+    {context}
 
-Question: {query}
+    Current Question:
+    {question}
 
-Answer:
+    Generate a detailed helpful answer.
 """

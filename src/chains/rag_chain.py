@@ -8,12 +8,11 @@ from src.prompts.rag_prompt import RAG_PROMPT
 def build_rag_chain():
     # Step 1: Initialize the LLM
     llm = chat_model()
-    print(llm)
 
     # Step 2: Create a prompt template
     prompt = PromptTemplate(
         template=RAG_PROMPT,
-        input_variables=["context", "query"]
+        input_variables=["conversation_history", "context", "query"]
     )
 
     chain = prompt | llm | StrOutputParser()
@@ -36,7 +35,7 @@ def ask_question(query):
     # Step 4: Invoke the chain with the context and query
     response = rag_chain.invoke({
         "context": context,
-        "query": query
+        "question": query
     })
 
     # Step 5: Extract sources from the retrieved documents
