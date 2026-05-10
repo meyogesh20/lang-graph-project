@@ -49,8 +49,9 @@ def generate_node(state):
     ]
 
     return {
-        "answer": response,
-        "messages": updated_messages
+        "answer": answer,
+        "messages": updated_messages,
+        "documents": documents
     }
 
 def grade_documents_node(state):
@@ -93,7 +94,7 @@ def planner_node(state):
         PlannerResponse
     )
     conversation_history = "\n".join([
-        f"{msg['role']}: {msg['content']}"
+        f"{msg.type}: {msg.content}"
         for msg in messages
     ])
 

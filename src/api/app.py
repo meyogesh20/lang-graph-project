@@ -1,8 +1,11 @@
 from fastapi import FastAPI
 from fastapi.responses import StreamingResponse
+from dotenv import load_dotenv
 
 from src.api.models import ChatRequest
 from src.services.chat_service import ChatService
+
+load_dotenv()  # Load environment variables from .env file
 
 app = FastAPI(
     title= "LangGraph AI Platform"
@@ -24,11 +27,7 @@ def chat(request: ChatRequest):
         thread_id=request.thread_id
     )
 
-    return {
-        "answer": result["answer"],
-        "plan": result["plan"],
-        "critique":result["critique"]
-    }
+    return result
 
 @app.post("/chat/stream")
 def stream_chat(request:ChatRequest):

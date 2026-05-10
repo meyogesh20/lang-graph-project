@@ -15,6 +15,8 @@ def initialize_llm(model="gpt-4.1-nano", temperature=0):
 def chat_model(model="gpt-4.1-nano"):
     openai_llm = ChatOpenAI(
         model=model,
+        temperature=0,
+        streaming=True
     )
     print(f"Initialized chat model: {model}")
     return openai_llm

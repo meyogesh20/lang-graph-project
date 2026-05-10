@@ -43,7 +43,29 @@ class ChatService:
             messages,
         )
 
-        return result
+        documents = result.get("documents", [])
+
+        sources = []
+
+        for doc in documents:
+
+            source = doc.metadata.get("source", "Unknown")
+
+            sources.append(source)
+
+        return {
+            "answer": result["answer"],
+            "plan": result.get("plan"),
+            "critique": result.get("critique"),
+            "sources": list(set(sources)),
+            "documents": [
+                {
+                    "content": doc.page_content,
+                    "source": doc.metadata.get("source", "Unknown")
+                }
+                for doc in documents
+            ]
+        }
 
     def stream_question(
         self,
